@@ -1,1 +1,122 @@
-# JupyterLite-AI-Agents-Cartography
+# JupyterLite AI Agents for Cartography
+
+![Ternwater Sound, a fictional coastal watershed. Snow-covered Larkspur Ridge and Reed Lake drain toward Sable Inlet, where blue depth bands trace a coast of islands and fjords.](assets/watershed.jpg)
+
+*Ternwater Sound.* An original fictional atlas plate generated for this project with OpenAI's image generator, December 2026. Relief shading describes the mountains and depth tints describe the inlet.
+
+How much science survives when a map is reduced to the width of a journal column? This project aims to help authors make figures that remain legible at that size and give readers enough evidence to interpret them. The proposed workflow runs Python cartography agents in a JupyterLite notebook through Pyodide. An author supplies a question and data, reviews the agents' choices, and shares the finished map with the notebook that produced it.
+
+**Project status — planning.** The first implementation milestone is a browser notebook that maps one sampling season across a set of catchments. [Map author interview](INTERVIEW.md) · [Development plan](DevelopmentPlan.md) · [References and data sources](REFERENCES.md)
+
+**Every published map must stand alone.** A reader who receives just the figure should know what was mapped, where and when, how to read the data, and whom to credit. Each map will carry an explicit title, legend and units, feature labels and annotations, a calibrated scale bar, orientation, and a labeled locator inset. A visible credit strip will identify the map author, data sources and dates, projection, creation or revision timestamp with time zone, required attributions and citations. The download will also include the shareable plotted data and full metadata. [Standalone map standard](DevelopmentPlan.md#standalone-map-standard)
+
+## From question to figure
+
+Start with a reader who needs the map. What are they trying to compare, and what mistake would matter? The first export is a prototype. Readers try it at publication size, point to what helped or confused them, and suggest changes. The orchestrator routes accepted edits to the responsible agents, regenerates the figure and puts the revised proof back in readers’ hands. The plan draws on Roth, Ross and MacEachren’s cartographic user-centered design study. [Human-centered design cycle](DevelopmentPlan.md#human-centered-design-cycle) · [Roth et al. (2015)](https://doi.org/10.3390/ijgi4010262)
+
+The first notebook will ask which catchments had the largest share of samples at or above a study threshold. A catchment where zero of eight valid measurements reached that threshold needs a different symbol from a catchment with no valid measurements. A third symbol identifies places with too few measurements to interpret. A reader may want all three on one map. An agent may propose a companion panel to make sampling coverage easier to see. The team will prototype both, hold the data and page size fixed, and test which design lets readers find the pattern and explain its limits. A third design can combine what worked in each. The plan adapts parallel prototyping from Dow and colleagues. [Comparing human- and AI-centered designs](DevelopmentPlan.md#when-human-centered-and-ai-centered-designs-disagree) · [Map evaluation rubric](DevelopmentPlan.md#map-evaluation-rubric) · [Dow et al. (2010)](https://doi.org/10.1145/1879831.1879836)
+
+The **Orchestrator-Cartography-Agent** will coordinate data preparation, geoprocessing, classification, symbology, typography and layout. Specialists will draw on annotated CC0 maps. The author will be able to inspect the class breaks, change a label or palette, and review the result at publication size. The planned download includes the figure, caption, data provenance and a notebook for replay.
+
+Two design teams will work on the same map. The **human-centered design agent team** will bring in firsthand accounts from domain and adjacent-field experts, practitioners and lay readers, including first-time, occasional and daily users of maps like this one. The **AI-centered design agent team** will try alternative designs, challenge scientific claims and look for cases where its favored design fails. If four readers decode the legend and a fifth reads “no samples” as “safe water,” that fifth answer gives both teams a reason to reopen the proof. [Design teams and perspectives](DevelopmentPlan.md#design-teams-and-review-perspectives) · [IDEO.org, *Extremes and Mainstreams*](https://www.designkit.org/methods/extremes-and-mainstreams.html)
+
+The teams **flare** to uncover overlooked questions and designs, then **focus** on a comparison that readers and data can settle. Stanford d.school and the Design Council inform that cycle. Edward de Bono’s *Six Thinking Hats* gives reviewers six ways to examine the same proof together, from first impressions to reasoned cautions. James L. Tobias’s companion JupyterLite project provides an example of coordinating specialist agents in the browser. [Focus and flare protocol](DevelopmentPlan.md#focus-and-flare-within-each-iteration) · [Stanford d.school](https://web.stanford.edu/class/me228/pdf/cia_pov_overview.pdf#page=2) · [Design Council](https://www.designcouncil.org.uk/resources/framework-for-innovation/) · [De Bono’s book](https://www.hachettebookgroup.com/titles/edward-de-bono/six-thinking-hats/9780316178310/) · [Six Thinking Hats method](https://www.debono.com/six-thinking-hats-summary) · [Tobias’s notebook project](https://github.com/jltobias/JupyterLite-AI-Agents-and-Orchestrator-Six-Thinking-Hats)
+
+Readers will be able to report a problem with any version, including a published figure. A misplaced label can go back to layout. A catchment colored from another catchment’s samples can trigger a fresh build from the verified observations. The plan keeps the original report open through investigation, links the correction to the affected release, and asks readers to retry the task that exposed the error. [Correction and remediation](DevelopmentPlan.md#correction-and-remediation) · [Reporting a problem](INTERVIEW.md#when-someone-reports-a-problem)
+
+The **Geocoding Agent** will help an author decide which place a field note describes and how precisely it can be mapped. If two villages share a name, the notebook will show the candidates. If the evidence identifies only a district, the figure can show its extent. The design draws on the AAAS guide to international locations and Daniel W. Goldberg’s 2008 guide for the North American Association of Central Cancer Registries (NAACCR). [Agent specification](DevelopmentPlan.md#geocoding-agent) · [AAAS guide](https://www.aaas.org/resources/guide-geocoding-international-locations) · [Goldberg’s NAACCR guide (PDF)](https://bceohrngis.pbworks.com/f/BP+Geocoding+Best+Practices+Guide+2008.pdf)
+
+The **Data Classification Agent** will explain when to use Jenks natural breaks, quantiles, equal intervals, geometrical intervals, standard deviation or manual intervals. The nitrate example uses manual breaks so that 25% always means the same thing across maps. [Agent specification](DevelopmentPlan.md#data-classification-agent) · [Esri method descriptions](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/data-classification-methods.html) · [PySAL classifier API](https://pysal.org/mapclassify/stable/generated/mapclassify.classify.html)
+
+The plan identifies university map collections and explains how a map qualifies for the CC0 corpus. Editorial examples from *The New York Times* and National Geographic inform exercises on interactive detail, print layout and projection choice. [University map collections](DevelopmentPlan.md#university-map-collections) · [Editorial and educational cartography](DevelopmentPlan.md#editorial-and-educational-cartography) · [Cartography awards and design review](DevelopmentPlan.md#cartography-awards-and-design-review)
+
+## Proposed assembly
+
+```mermaid
+flowchart TD
+    subgraph browser["Browser workspace"]
+        notebook["JupyterLite notebook"]
+        corpus["CC0 exemplar catalog"]
+        orchestrator["Orchestrator-Cartography-Agent"]
+        human_team["Human-centered design agent team"]
+        ai_team["AI-centered design agent team"]
+        agents["Cartography agents"]
+        tools["Tool registry and runner"]
+        renderer["Figure renderer"]
+        review["Reader testing and review"]
+        bundle["Publication bundle"]
+        notebook -->|map brief| orchestrator
+        corpus -->|verified examples| orchestrator
+        orchestrator -->|task graph| agents
+        orchestrator -->|brief and proof| human_team
+        orchestrator -->|brief and proof| ai_team
+        human_team -->|reader findings| review
+        ai_team -->|design challenges| review
+        agents -->|operation| tools
+        tools -->|result + provenance| agents
+        agents -->|MapSpec| renderer
+        renderer -->|prototype proof| review
+        review -->|feedback + findings| orchestrator
+        review -->|approved figure| bundle
+        bundle -->|correction report| review
+    end
+    tools -.->|opt-in exchange| adapters["Optional integrations"]
+    adapters -.->|AI findings| review
+```
+
+The tool runner will use TerrIO for raster I/O and qualify SciPy, PySAL and Whitebox-derived operations in the browser. One planned figure uses TerrIO to open a GeoAI surface-water prediction and show where it agrees with a reference shoreline. [TerrIO](https://terrio.dev/) · [GeoAI](https://opengeoai.org/)
+
+Optional adapters will exchange workflow proposals with LLM-GEO and other language models, bring in geospatial predictions and forecasts, and hand map layers to RustGIS or GeoLibre. The assembly is an original project diagram written in Mermaid and recorded in Archify's architecture format. [Diagram metadata](docs/assembly.architecture.json) · [Mermaid](https://mermaid.js.org/intro/) · [Archify](https://archify.si/)
+
+An optional AI review panel will add independent perspectives on the same proof. Codex can trace the code that assigns a legend class. Image-capable Claude and Gemini models can compare the legend with what appears on the page. MCP tools, LLM-Geo workflows, GeoAI and geospatial foundation models can supply spatial evidence for specific questions. The notebook will show disagreements alongside reader observations and let the author replay imported findings offline. [AI review panel](DevelopmentPlan.md#optional-ai-review-panel) · [OpenAI Codex](https://developers.openai.com/codex/noninteractive/) · [Anthropic Claude vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [Google Gemini image understanding](https://ai.google.dev/gemini-api/docs/image-understanding) · [Model Context Protocol architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+
+## Credits and citations
+
+The CDC Geography and Geospatial Science Working Group’s *Cartographic Guidelines for Public Health* (2012) informs a planned two-period map of fictional clinic reporting. Readers should be able to see that 3 of 10 and 6 of 20 both mean 30%, and to tell a flagged estimate from a missing value. The notebook will use one percentage legend across both panels and a separate key for reliability. [Public health map exercise](DevelopmentPlan.md#comparing-public-health-maps-over-time) · [CDC Stacks guide](https://stacks.cdc.gov/view/cdc/13359)
+
+Aileen Buckley’s 2011 *Design principles for cartography* guides the balance check on the finished page. Does the legend draw attention away from the catchment pattern? Her 2026 update places balance under proportion and draws on *Map Use: Map Reading and Design*, by Aileen R. Buckley, A. Jon Kimerling and Patrick J. Kennelly. [Five design checks](DevelopmentPlan.md#five-design-principles-for-map-review) · [2011 article](https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/design-principles-for-cartography) · [2026 update](https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/primary-design-principles-for-cartography) · [Esri Press book](https://www.esri.com/en-us/esri-press/browse/map-use-map-reading-and-design-volume-1)
+
+Penn State’s *GEOG 486: Cartography and Visualization*, prepared by Cary Anderson and Fritz Kessler, informs the labeling agent. Two station names can both fit on a map while leaving a reader unsure which station is which. The planned notebook draws on the course’s *Label Placement* lesson to test this with original synthetic features at journal width. Penn State lists CC BY-NC-SA 4.0 as the course’s default license. [Labeling plan](DevelopmentPlan.md#label-placement) · [GEOG 486 overview](https://courses.ems.psu.edu/geog486/node/2) · [Label Placement](https://courses.ems.psu.edu/geog486/node/557)
+
+Wikipedia contributors’ *Cartographic design* and William A. Mackaness’s *Understanding Geographic Space* inform the plan for adapting detail to journal scale. The proposed test asks whether a reader can still locate a narrow, high-share catchment after its boundary has been simplified for single-column print. [Two-width design test](DevelopmentPlan.md#generalization-at-journal-scale) · [Cartographic design](https://en.wikipedia.org/wiki/Cartographic_design) · [Mackaness (2007)](https://doi.org/10.1016/B978-008045374-3/50003-X)
+
+The planned **Color Palette Agent** draws on *ColorBrewer 2.0*, built and maintained by Axis Maps from Cynthia A. Brewer’s research. The nitrate pilot will test its four-class purple scheme at journal width, with distinct symbols for sparse sampling and missing data. ColorBrewer credits Cynthia Brewer, Mark Harrower and The Pennsylvania State University. [Palette agent plan](DevelopmentPlan.md#color-palette-agent) · [ColorBrewer 2.0](https://colorbrewer2.org/) · [Harrower and Brewer (2003)](https://doi.org/10.1179/000870403235002042) · [Brewer, Hatchard and Harrower’s print catalog (2003)](https://doi.org/10.1559/152304003100010929) · [Palette license and acknowledgment](https://colorbrewer2.org/export/LICENSE.txt)
+
+The University Consortium for Geographic Information Science (UCGIS) publishes the *GIS&T Body of Knowledge*. M. Foster’s *Statistical Mapping* (2019) informs the check that equal percentages receive the same class. S. Christophe’s *Color Theory* (2019) guides the grayscale proof. A. Tait’s *Visual Hierarchy and Layout* (2018) informs the reader test at journal width. [Agent learning objectives](DevelopmentPlan.md#agent-learning-objectives) · [UCGIS overview](https://www.ucgis.org/site/gis-t-body-of-knowledge) · [Foster](https://gistbok-ltb.ucgis.org/current/concept/CV-03-005) · [Christophe](https://gistbok-ltb.ucgis.org/current/concept/CV-03-009) · [Tait](https://gistbok-topics.ucgis.org/CV-03-007)
+
+Wikipedia contributors’ *Typography (cartography)* and E. Guidero’s *Typography* (2017) inform the lettering test. In a grayscale journal figure, can a reader tell a river from a sampling station when both carry the name *Peña*? [Typography plan](DevelopmentPlan.md#cartographic-typography) · [Wikipedia overview](https://en.wikipedia.org/wiki/Typography_(cartography)) · [Guidero’s UCGIS entry](https://gistbok-ltb.ucgis.org/current/concept/CV-03-010)
+
+Juan José Valdés’s history of National Geographic’s map typefaces explains why fine strokes and small spaces inside letters need checking at print size. The project will try its own labels in *Source Sans 3*, designed by Paul D. Hunt for Adobe and distributed under the SIL Open Font License 1.1. [National Geographic’s Cartographic Typefaces](https://www.nationalgeographic.com/maps/article/national-geographics-cartogaphic-typefaces) · [Source Sans 3](https://github.com/adobe-fonts/source-sans) · [Font license](https://raw.githubusercontent.com/adobe-fonts/source-sans/release/LICENSE.md)
+
+Daniel Huffman’s 2018 survey of cartographers’ preferred typefaces suggested *Lato* for comparison. The planned 89 mm proof will show the same labels in Lato and Source Sans 3 and ask readers to read the names and identify their features. Lato’s design credits name Łukasz Dziedzic with Adam Twardoch and Botio Nikoltchev. [Cartographers’ Preferred Typefaces](https://somethingaboutmaps.wordpress.com/2018/02/12/cartographers-preferred-typefaces/) · [Lato design credits](https://latofonts.github.io/lato-source/) · [Lato font license](https://raw.githubusercontent.com/google/fonts/main/ofl/lato/OFL.txt)
+
+UCGIS’s instructional directory lists Dani Arribas-Bel’s *A Course on Geographic Data Science*. Its choropleth lab, based on a chapter by Sergio J. Rey, Dani Arribas-Bel and Levi J. Wolf, informs a planned JupyterLite exercise. Readers will compare two maps of the same catchments and explain why a 30% value can appear in the darkest class. [Planned exercise](DevelopmentPlan.md#teaching-notebook-on-class-breaks) · [UCGIS directory](https://www.ucgis.org/site/instructional-resources) · [Course paper](https://doi.org/10.21105/jose.00042) · [Python lab](https://darribas.org/gds_course/content/bD/lab_D.html) · [Source chapter](https://geographicdata.science/book/notebooks/05_choropleth.html)
+
+Geocoding methods also draw on Chapman and Wieczorek (2020) for locality uncertainty, Goldberg et al. (2013) for evaluation, and Yin et al. (2025) for comparing future approaches. GeoNames contributors supply the proposed optional gazetteer under CC BY 4.0. [GBIF best practices](https://doi.org/10.15468/doc-gg7h-s853) · [Geocoder evaluation](https://doi.org/10.1186/1476-072X-12-50) · [Next-generation systems review](https://arxiv.org/abs/2503.18888) · [GeoNames data and license](https://download.geonames.org/export/dump/readme.txt)
+
+The cover and assembly diagram were created for this repository. The maps, articles and datasets below are cited for the development plan. The nitrate counts are an invented teaching example. The complete bibliography gives publication details, dataset identifiers, software citations, collection rights statements and award sources. [Full references](REFERENCES.md)
+
+| Maps and data | Credit and use |
+| --- | --- |
+| Two CC0 exemplar candidates | Eduard Kretzschmar, *Plan von Leipzig (im Jahre 1813)*, published after 1813, Leibniz-Institut für Länderkunde, HK 1420. Florent Beck, 2021, *World map of annual mean temperature*, 1981–2010, using CHELSA v2.1 climate data and Natural Earth boundaries and graticule. Each digital map has an item-level CC0 statement. [Leipzig catalog record](https://kartenspeicher.gbv.de/item/iflzkw_mods_00000723) · [Beck's map and credits](https://commons.wikimedia.org/wiki/File%3ACHELSA_MEAN_ANNUAL_TEMP_%28BIO1%29_V2.1.jpg) · [CHELSA climatologies](https://doi.org/10.16904/envidat.228) · [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/) |
+| Editorial cartography | Albert Sun, Jeff Adelson and Larry Buchanan, *An American Mosaic* (2026), The New York Times. National Geographic Society, *Maps and Mapping* and the world map sheets of 1922 and 1935. These works inform the proposed interactive-detail and projection exercises. [Times interactive](https://www.nytimes.com/interactive/2026/07/01/us/america-ancestry-census-data-map.html) · [National Geographic Education](https://education.nationalgeographic.org/resource/maps-and-mapping/) · [1922 sheet](https://commons.wikimedia.org/wiki/File:1922_world_map.png) · [1935 sheet](https://commons.wikimedia.org/wiki/File:NatGeo_World_map_1935.jpg) |
+| U.S. ancestry exercise | U.S. Census Bureau, 2020–2024 American Community Survey five-year estimates, table B04006, *People Reporting Ancestry*, with 2024 TIGER/Line tract boundaries. These are the proposed sources for the independent notebook. [ACS table](https://api.census.gov/data/2024/acs/acs5/groups/B04006.html) · [TIGER/Line geography](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html) |
+| Surface-water exercise | Xin Luo, *Earth Surface Water Dataset* (2021), with Sentinel-2 imagery and reference masks. Qiusheng Wu and the GeoAI project provide the pretrained water-detection example. [Dataset](https://doi.org/10.5281/zenodo.5205674) · [Methods paper](https://doi.org/10.1016/j.jag.2021.102472) · [GeoAI example and checkpoint credits](https://opengeoai.org/examples/water_detection_s2_hf/) |
+| Gallery and archive examples | Kisaburō Ohara's 1904 octopus map is held in Cornell's PJ Mode Collection. The Global Initiative on Ungulate Migration's *Atlas of Ungulate Migration* is credited to Matthew Kauffman and fellow editors. Krassotkin's 2016 Wikimedia awards photograph carries CC0. [Cornell collection](https://persuasivemaps.library.cornell.edu/) · [Atlas editors](https://cartogis.org/awards/map-competition/gallery/) · [Photograph and credit](https://commons.wikimedia.org/wiki/File:Wiki-award_2016_077.JPG) |
+
+Beck credits Karger and colleagues (2017) for the climate methodology. The current CHELSA-bioclim documentation also cites Brun and colleagues (2022) and the companion CHELSA-BIOCLIM+ dataset. [Karger et al.](https://doi.org/10.1038/sdata.2017.122) · [Brun et al.](https://doi.org/10.5194/essd-14-5573-2022) · [BIOCLIM+ dataset](https://doi.org/10.16904/envidat.332)
+
+**Methods and software.** The browser design builds on the JupyterLite and Pyodide communities and the NumPy, SciPy, PySAL and Matplotlib projects. John Lindsay's Whitebox tools and the OpenGeos browser runner inform the terrain workflow. The planned integrations credit Qiusheng Wu and fellow TerrIO contributors, Wu's GeoAI and GeoLibre projects, and the RustGIS team. [Software bibliography](REFERENCES.md#software-and-models) · [TerrIO citation](https://terrio.dev/citation/) · [GeoAI paper](https://doi.org/10.21105/joss.09605) · [GeoLibre citation](https://doi.org/10.5281/zenodo.20785400) · [RustGIS citation](https://doi.org/10.5281/zenodo.23633281)
+
+**Research and teaching.** Li and Ning's LLM-Geo and Wang and colleagues' CartoAgent inform orchestration and design review. Szwarcman and colleagues' Prithvi-EO-2.0 and Bodnar and colleagues' Aurora inform the proposed model interfaces. James L. Tobias and the companion JupyterLite course contributors provide browser-workflow examples. Nature's research figure guide provides the journal-width profile. [LLM-Geo](https://doi.org/10.1080/17538947.2023.2278895) · [CartoAgent](https://doi.org/10.1080/13658816.2025.2507844) · [Prithvi-EO-2.0](https://doi.org/10.1109/TGRS.2025.3642610) · [Aurora](https://doi.org/10.1038/s41586-025-09005-y) · [Course and adaptation credits](REFERENCES.md#jupyterlite-teaching-projects) · [Nature figure guide](https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/)
+
+### Cover image and generation prompt
+
+<details>
+<summary>Image provenance and full prompt</summary>
+
+The image generator received the text below as its sole input. The terrain, coastline, place names and lettering were generated for this cover. The linked National Geographic maps are historical references for the development plan. The cover is an editorial illustration outside the CC0 training corpus.
+
+> Create a wide 2:1 publication-quality physical atlas plate of a wholly invented glaciated coastal watershed called Ternwater Sound, for the cover of an independent scientific cartography project. Work from this description alone. Draw a planimetric map, looking straight down, with a coherent divide of alpine ridges in the upper left, snow tarns and a main river collecting smaller tributaries down-valley, and a branching deep fjord opening into an island-studded sea to the right. Give the land convincing fine shaded relief under northwest light, restrained contours, subtle forest cover and a few well-spaced blue hydrographic lines. Give the water legible bathymetric tints, light along the shore and deeper offshore. Use a distinctive cool slate, juniper green, dusty mauve and muted copper palette with a pale blue sea, and a clean ivory paper ground. Strong figure-ground balance, precise coastline, readable type and generous spacing. Set the title 'Ternwater Sound' in a graceful dark serif and the subtitle 'A fictional coastal watershed' in small, clear type over quiet water. Add just three small, well-separated labels placed on the features: 'Larkspur Ridge', 'Reed Lake' and 'Sable Inlet'. Keep priority on the landscape; avoid extra text or numbers. Create an original coastline, arrangement, palette, and lettering. Edge-to-edge flat map art, no logo, masthead, badges, decorative border, coordinates or scale claims. No real geography, source map, or publisher branding.
+
+</details>

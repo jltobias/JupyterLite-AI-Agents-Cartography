@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Proposed cartography workbench",
+    "subtitle": "From a scientific question and reader needs to a tested manuscript figure in JupyterLite",
+    "output": "assembly.html",
+    "legend": { "mode": "hidden" },
+    "viewBox": [1280, 980]
+  },
+  "components": [
+    {
+      "id": "notebook", "type": "frontend", "label": "JupyterLite notebook",
+      "pos": [60, 320], "size": [210, 72],
+      "explanation": "The author records the scientific question, input data and target journal dimensions. The brief identifies the intended readers, their needs and a task the figure should help them complete."
+    },
+    {
+      "id": "orchestrator", "type": "backend", "label": "Orchestrator", "sublabel": "Orchestrator-Cartography-Agent",
+      "pos": [365, 320], "size": [235, 72],
+      "explanation": "Dispatch the same brief to both teams for discovery and ideation before the first render. In subsequent rounds give each team the same versioned proof from the renderer. In flare, invite independent accounts, counterexamples and alternatives. In focus, choose a test or revision with the author and keep unresolved minority findings open. Request paired prototypes when the evidence favors different designs. Route a correction to a specialist or start a fresh specification from verified inputs. Link each revision to its predecessor and original report, then return it for testing."
+    },
+    {
+      "id": "corpus", "type": "database", "label": "CC0 exemplar catalog",
+      "pos": [365, 155], "size": [235, 72],
+      "explanation": "Distribute reviewed examples with item-level rights evidence, design annotations and split identifiers. Retrieve eligible training examples for specialist tasks."
+    },
+    {
+      "id": "agents", "type": "backend", "label": "Cartography agents",
+      "pos": [705, 320], "size": [200, 72],
+      "explanation": "Specialists prepare data, select analyses and design the figure. They use the plotted values and uncertainty to check the proposed claim and flag unsupported interpretations. Their edits update a declarative map specification referencing derived layers."
+    },
+    {
+      "id": "tools", "type": "backend", "label": "Tool registry and runner",
+      "pos": [1000, 155], "size": [225, 72],
+      "explanation": "Run tested browser operations, including TerrIO raster reads and writes. Return derived artifacts with their CRS, method and provenance. Route optional exchanges through versioned adapters."
+    },
+    {
+      "id": "renderer", "type": "backend", "label": "Figure renderer",
+      "pos": [705, 555], "size": [200, 72],
+      "explanation": "Render each versioned proof at the requested size with its title, legend, labels, annotations, scale bar, orientation, locator inset and visible source, date and authorship credits. Pair the proof with the version of the scientific brief it answers for independent review by both design teams."
+    },
+    {
+      "id": "human_team", "type": "backend", "label": "Human-centered design agent team",
+      "pos": [575, 710], "size": [310, 64],
+      "explanation": "Facilitation agents invite domain experts, adjacent specialists, non-expert practitioners and lay readers to describe their needs and later try the same map. Seek people at both ends of a relevant range, such as familiarity with the mapped area. Preserve their own task responses, conflicting observations and needs. Label an agent's inferred concern as a hypothesis for a reader to test."
+    },
+    {
+      "id": "ai_team", "type": "backend", "label": "AI-centered design agent team",
+      "pos": [575, 826], "size": [310, 64],
+      "explanation": "Agents independently examine scientific inference, spatial data quality, visual encoding, accessibility and reproducibility. Propose alternative designs from the initial brief. On the shared proof, locate evidence for each objection and suggest checks that could overturn a recommendation."
+    },
+    {
+      "id": "review", "type": "frontend", "label": "Reader testing and review",
+      "pos": [365, 555], "size": [235, 72],
+      "explanation": "Readers use each detached proof at publication size and describe what they understood and where they struggled. The author compares paired alternatives using reader task results, checks of the claim and uncertainty, and independent AI findings. A correction report can reopen a published figure. Retest the reported failure and the affected reader tasks before approving a replacement."
+    },
+    {
+      "id": "bundle", "type": "database", "label": "Publication bundle",
+      "pos": [60, 555], "size": [210, 72],
+      "explanation": "Save the approved standalone figure, shareable plotted data, specification, full citations, source and transformation records, and materials for replay. Readers can report a problem against this release. When a tested correction supersedes a figure, preserve the earlier version and link it to the replacement and the correction record."
+    },
+    {
+      "id": "adapters", "type": "external", "label": "Optional integrations",
+      "pos": [1000, 15], "size": [225, 64],
+      "explanation": "Import independent reviews from Codex, Claude or Gemini for a specific proof. MCP tools, LLM-Geo workflows and GeoAI or foundation model outputs can supply spatial evidence for a scientific check. Adapters also hand off geodata to RustGIS and GeoLibre. Hosted compute is optional."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region", "label": "Browser workspace",
+      "wraps": ["notebook", "orchestrator", "corpus", "agents", "tools", "renderer", "human_team", "ai_team", "review", "bundle"],
+      "pad": 25
+    }
+  ],
+  "connections": [
+    { "id": "brief", "from": "notebook", "to": "orchestrator", "label": "map brief", "fromSide": "right", "toSide": "left" },
+    { "id": "examples", "from": "corpus", "to": "orchestrator", "label": "verified examples", "fromSide": "bottom", "toSide": "top", "labelDx": -69 },
+    { "id": "plan", "from": "orchestrator", "to": "agents", "label": "task graph", "fromSide": "right", "toSide": "left" },
+    { "id": "operation", "from": "agents", "to": "tools", "label": "operation", "fromSide": "top", "toSide": "left", "via": [[805, 191]], "labelAt": [900, 177] },
+    { "id": "result", "from": "tools", "to": "agents", "label": "result + provenance", "fromSide": "bottom", "toSide": "right", "via": [[1112.5, 356]], "labelAt": [1007, 341] },
+    { "id": "spec", "from": "agents", "to": "renderer", "label": "MapSpec", "fromSide": "bottom", "toSide": "top", "labelDx": 42 },
+    { "id": "proof", "from": "renderer", "to": "review", "label": "prototype proof", "fromSide": "left", "toSide": "right" },
+    { "id": "human-brief", "from": "orchestrator", "to": "human_team", "label": "brief and proof", "fromSide": "bottom", "toSide": "right", "via": [[538, 457], [969, 457], [969, 742]], "labelAt": [904, 472] },
+    { "id": "ai-brief", "from": "orchestrator", "to": "ai_team", "label": "brief and proof", "fromSide": "right", "toSide": "right", "via": [[655, 376], [655, 426], [1070, 426], [1070, 858]], "labelAt": [911, 411] },
+    { "id": "reader-findings", "from": "human_team", "to": "review", "label": "reader findings", "fromSide": "left", "toSide": "bottom", "via": [[522, 742], [522, 661]], "labelAt": [578, 695] },
+    { "id": "design-challenges", "from": "ai_team", "to": "review", "label": "design challenges", "fromSide": "left", "toSide": "bottom", "via": [[447, 858], [447, 662]], "labelAt": [509, 844] },
+    { "id": "revision", "from": "review", "to": "orchestrator", "label": "feedback + findings", "fromSide": "top", "toSide": "bottom", "labelDx": -75 },
+    { "id": "approval", "from": "review", "to": "bundle", "label": "approved figure", "fromSide": "left", "toSide": "right" },
+    { "id": "reopen", "from": "bundle", "to": "review", "label": "correction report", "fromSide": "top", "toSide": "top", "via": [[165, 511], [448, 511]], "labelAt": [289, 499] },
+    { "id": "exchange", "from": "tools", "to": "adapters", "label": "opt-in exchange", "variant": "dashed", "fromSide": "top", "toSide": "bottom", "labelAt": [1180, 104] },
+    { "id": "ai-review", "from": "adapters", "to": "review", "label": "AI findings", "variant": "dashed", "fromSide": "right", "toSide": "bottom", "via": [[1260, 47], [1260, 947], [335, 947], [335, 664], [410, 664]], "labelAt": [794, 936] }
+  ]
+}
