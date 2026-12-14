@@ -1,0 +1,100 @@
+{
+  "type": "FeatureCollection",
+  "name": "Ternwater Basin catchments",
+  "bbox": [-44.24, 25.93, -43.98, 26.17],
+  "fixture": {
+    "note": "Ternwater Basin is fictional. The catchments and sample counts are invented for a cartography exercise. Their Atlantic coordinates illustrate map scale and orientation.",
+    "credit": "Original synthetic geography and counts by the JupyterLite AI Agents for Cartography project.",
+    "coordinate_system": "WGS 84, longitude and latitude in decimal degrees (OGC:CRS84).",
+    "period": "Spring 2026",
+    "start_date_inclusive": "2026-03-01",
+    "end_date_inclusive": "2026-05-31",
+    "measure": "n_valid counts valid samples in the period. n_high counts those at or above 2 mg N/L. share_pct is 100 times n_high divided by n_valid for catchments with at least five valid samples. All other share_pct values are null.",
+    "class_rule": "Numeric classes are lower-inclusive in 25 percentage-point steps, with 100% included in the final class. Separate map classes identify sparse sampling and no valid samples."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "TW-01",
+      "properties": {
+        "catchment_id": "TW-01",
+        "name": "Alder Run",
+        "n_valid": 10,
+        "n_high": 3,
+        "share_pct": 30,
+        "map_class": "25 to <50%"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-44.24, 26.045], [-44.18, 26.06], [-44.115, 26.055],
+          [-44.12, 26.095], [-44.09, 26.125], [-44.11, 26.17],
+          [-44.18, 26.155], [-44.225, 26.12], [-44.215, 26.085],
+          [-44.24, 26.045]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TW-02",
+      "properties": {
+        "catchment_id": "TW-02",
+        "name": "Reed Brook",
+        "n_valid": 8,
+        "n_high": 0,
+        "share_pct": 0,
+        "map_class": "0 to <25%"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-44.115, 26.055], [-44.065, 26.07], [-44.025, 26.055],
+          [-43.98, 26.06], [-43.995, 26.115], [-44.045, 26.155],
+          [-44.11, 26.17], [-44.09, 26.125], [-44.12, 26.095],
+          [-44.115, 26.055]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TW-03",
+      "properties": {
+        "catchment_id": "TW-03",
+        "name": "Willow Fork",
+        "n_valid": 3,
+        "n_high": 1,
+        "share_pct": null,
+        "map_class": "1–4 valid samples"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-44.215, 25.99], [-44.17, 25.945], [-44.12, 25.93],
+          [-44.135, 25.985], [-44.10, 26.02], [-44.115, 26.055],
+          [-44.18, 26.06], [-44.24, 26.045], [-44.215, 25.99]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TW-04",
+      "properties": {
+        "catchment_id": "TW-04",
+        "name": "Slate Creek",
+        "n_valid": 0,
+        "n_high": 0,
+        "share_pct": null,
+        "map_class": "No valid samples"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-44.12, 25.93], [-44.045, 25.955], [-44.015, 25.99],
+          [-43.98, 26.06], [-44.025, 26.055], [-44.065, 26.07],
+          [-44.115, 26.055], [-44.10, 26.02], [-44.135, 25.985],
+          [-44.12, 25.93]
+        ]]
+      }
+    }
+  ]
+}

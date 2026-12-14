@@ -6,13 +6,13 @@
     "subtitle": "From a scientific question and reader needs to a tested manuscript figure in JupyterLite",
     "output": "assembly.html",
     "legend": { "mode": "hidden" },
-    "viewBox": [1280, 980]
+    "viewBox": [1970, 980]
   },
   "components": [
     {
       "id": "notebook", "type": "frontend", "label": "JupyterLite notebook",
       "pos": [60, 320], "size": [210, 72],
-      "explanation": "The author records the scientific question, input data and target journal dimensions. The brief identifies the intended readers, their needs and a task the figure should help them complete."
+      "explanation": "The author records the scientific question, input data and target journal dimensions. The brief identifies the intended readers, their needs and a task the figure should help them complete. The first working example, notebooks/ternwater.ipynb, asks readers to distinguish a measured zero from sparse sampling in a catchment map."
     },
     {
       "id": "orchestrator", "type": "backend", "label": "Orchestrator", "sublabel": "Orchestrator-Cartography-Agent",
@@ -27,7 +27,7 @@
     {
       "id": "agents", "type": "backend", "label": "Cartography agents",
       "pos": [705, 320], "size": [200, 72],
-      "explanation": "Specialists prepare data, select analyses and design the figure. They use the plotted values and uncertainty to check the proposed claim and flag unsupported interpretations. Their edits update a declarative map specification referencing derived layers."
+      "explanation": "Specialists prepare data, select analyses and design the figure. They use the plotted values and uncertainty to check the proposed claim and flag unsupported interpretations. Their edits update a declarative map specification referencing derived layers. The pilot implements deterministic cleaning and manual interval classification in notebooks/cartography_data.py."
     },
     {
       "id": "tools", "type": "backend", "label": "Tool registry and runner",
@@ -37,7 +37,7 @@
     {
       "id": "renderer", "type": "backend", "label": "Figure renderer",
       "pos": [705, 555], "size": [200, 72],
-      "explanation": "Render each versioned proof at the requested size with its title, legend, labels, annotations, scale bar, orientation, locator inset and visible source, date and authorship credits. Pair the proof with the version of the scientific brief it answers for independent review by both design teams."
+      "explanation": "Render each versioned proof at the requested size with its title, legend, labels, annotations, scale bar, orientation, locator inset and visible source, date and authorship credits. Use the shared label specification for interactive MapLibre GL JS or OpenLayers previews and for the editable manuscript proof. Pair each output with its scientific brief for independent review by both design teams."
     },
     {
       "id": "human_team", "type": "backend", "label": "Human-centered design agent team",
@@ -62,7 +62,17 @@
     {
       "id": "adapters", "type": "external", "label": "Optional integrations",
       "pos": [1000, 15], "size": [225, 64],
-      "explanation": "Import independent reviews from Codex, Claude or Gemini for a specific proof. MCP tools, LLM-Geo workflows and GeoAI or foundation model outputs can supply spatial evidence for a scientific check. Adapters also hand off geodata to RustGIS and GeoLibre. Hosted compute is optional."
+      "explanation": "Import independent reviews from Codex, Claude or Gemini for a specific proof. MCP tools, LLM-Geo workflows and GeoAI or foundation model outputs can supply spatial evidence for a scientific check. Exchange geodata with GeoLibre. The RustGIS adapter begins with local file exchange and will carry a versioned map specification and return native object identifiers and a proof."
+    },
+    {
+      "id": "rustgis", "type": "external", "label": "RustGIS project and chat",
+      "pos": [1350, 180], "size": [235, 72],
+      "explanation": "The manuscript-map skill runs through the existing RustGIS Assistant pane. The host applies tool calls to editable layers, named maps and layout elements in the open project. The project and published proof can be opened independently of the model."
+    },
+    {
+      "id": "ollama", "type": "external", "label": "Local Ollama model",
+      "pos": [1720, 180], "size": [215, 72],
+      "explanation": "An optional tool-capable model on the author's computer receives the chat and host tool results. The model proposes operations and RustGIS executes them in the active project."
     }
   ],
   "boundaries": [
@@ -88,6 +98,10 @@
     { "id": "approval", "from": "review", "to": "bundle", "label": "approved figure", "fromSide": "left", "toSide": "right" },
     { "id": "reopen", "from": "bundle", "to": "review", "label": "correction report", "fromSide": "top", "toSide": "top", "via": [[165, 511], [448, 511]], "labelAt": [289, 499] },
     { "id": "exchange", "from": "tools", "to": "adapters", "label": "opt-in exchange", "variant": "dashed", "fromSide": "top", "toSide": "bottom", "labelAt": [1180, 104] },
-    { "id": "ai-review", "from": "adapters", "to": "review", "label": "AI findings", "variant": "dashed", "fromSide": "right", "toSide": "bottom", "via": [[1260, 47], [1260, 947], [335, 947], [335, 664], [410, 664]], "labelAt": [794, 936] }
+    { "id": "ai-review", "from": "adapters", "to": "review", "label": "AI findings", "variant": "dashed", "fromSide": "right", "toSide": "bottom", "via": [[1260, 47], [1260, 947], [335, 947], [335, 664], [410, 664]], "labelAt": [794, 936] },
+    { "id": "rustgis-input", "from": "adapters", "to": "rustgis", "label": "map specification and data", "variant": "dashed", "fromSide": "right", "toSide": "top", "via": [[1468, 47]], "labelAt": [1380, 31] },
+    { "id": "rustgis-result", "from": "rustgis", "to": "adapters", "label": "objects and proof", "variant": "dashed", "fromSide": "left", "toSide": "bottom", "via": [[1310, 216], [1310, 117], [1145, 117]], "labelAt": [1266, 134] },
+    { "id": "ollama-input", "from": "rustgis", "to": "ollama", "label": "messages and results", "variant": "dashed", "fromSide": "top", "toSide": "top", "via": [[1515, 117], [1828, 117]], "labelAt": [1660, 102] },
+    { "id": "ollama-result", "from": "ollama", "to": "rustgis", "label": "proposed tool calls", "variant": "dashed", "fromSide": "bottom", "toSide": "bottom", "via": [[1828, 306], [1468, 306]], "labelAt": [1650, 323] }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "id": "cartography-agents",
+  "name": "Cartography Agents",
+  "version": "0.1.0",
+  "runtime": "skills",
+  "skills": ["manuscript-map"]
+}

@@ -1,0 +1,4 @@
+jupyterlite-core==0.8.7
+jupyterlite-pyodide-kernel==0.8.7
+# JupyterLite uses the server's contents manager to index the bundled notebook.
+jupyter-server==2.21.0

@@ -50,9 +50,13 @@ Ask the author to point to the feature, area, or event, give the proposed wordin
 
 A label such as *North Fork* identifies a feature. Confirm the field or naming authority, exact spelling, preferred language, and any accepted abbreviation. Ask which names must survive at the smallest size and which can yield space. If two required names compete, are a leader line, an inset, or a shortened name acceptable? Keep each label tied to its feature ID so the author can correct it later.
 
+At a fork in a river or road, which branch should a reader be able to trace? Ask the author to point it out on the unlabeled map. Use that answer to compare a name following the bend with a straight label and leader at publication size. [Curved label test](DevelopmentPlan.md#curved-typography-and-line-labels)
+
 ## 8. Design and publication constraints
 
 **Where will the finished map appear, and what must work in that format?**
+
+If the author is working in RustGIS, ask which open map and layers supply the evidence. What should the author be able to edit afterward in the map and on the layout page? Record the intended map and layout names so a later chat request can target the right figure.
 
 Confirm the journal column width or screen size, page orientation, export format, and color or grayscale requirements. Which named region will help an unfamiliar reader locate the study area in the locator inset? Which distance and units would be useful on the scale bar? The agents can propose a projection and north indicator for that view. Confirm the legend wording, measurement units, class boundaries, and symbols for special data states. For a series, which decisions must be consistent across panels? If two designs remain plausible, ask which reader task the agents should use to compare their proofs.
 
